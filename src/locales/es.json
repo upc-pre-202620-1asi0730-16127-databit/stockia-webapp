@@ -576,10 +576,15 @@
       "renewal": "Se renueva el",
       "payment": "Método de pago",
       "none": "Aún sin plan",
+      "ends": "Termina el",
+      "card-saved": "Tarjeta guardada en Stripe",
+      "card-missing": "Aún sin tarjeta guardada",
+      "manage-billing": "Gestionar facturación en Stripe",
       "statuses": {
         "ACTIVE": "Activa",
         "PAST_DUE": "Pago pendiente",
-        "CANCELED": "Cancelada"
+        "CANCELED": "Cancelada",
+        "INCOMPLETE": "Tarjeta pendiente"
       }
     }
   },

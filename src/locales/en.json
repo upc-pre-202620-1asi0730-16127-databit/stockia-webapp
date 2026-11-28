@@ -576,10 +576,15 @@
       "renewal": "Renews on",
       "payment": "Payment method",
       "none": "No plan yet",
+      "ends": "Ends on",
+      "card-saved": "Card saved at Stripe",
+      "card-missing": "No card saved yet",
+      "manage-billing": "Manage billing at Stripe",
       "statuses": {
         "ACTIVE": "Active",
         "PAST_DUE": "Payment pending",
-        "CANCELED": "Canceled"
+        "CANCELED": "Canceled",
+        "INCOMPLETE": "Card pending"
       }
     }
   },
