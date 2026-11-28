@@ -16,6 +16,9 @@ const subscriptionStore = useSubscriptionStore();
 
 /** Several requests can fail together: only the first one sends the user to Stripe. */
 let goingToStripe = false;
+/** An Employee's every blocked request raises the event: tell them once, not once per request. */
+const EMPLOYEE_NOTICE_GAP_MS = 15000;
+let lastEmployeeNotice = 0;
 
 /** The API rejected the token: sign the user out and send them to sign-in. */
 function onSessionExpired() {
@@ -35,6 +38,8 @@ function onSessionExpired() {
 async function onSubscriptionRequired() {
   if (!iamStore.isAuthenticated || goingToStripe || router.currentRoute.value.name === 'settings-plans') return;
   if (!iamStore.isAdmin) {
+    if (Date.now() - lastEmployeeNotice < EMPLOYEE_NOTICE_GAP_MS) return;
+    lastEmployeeNotice = Date.now();
     notify({ severity: 'warn', summary: 'plans.required.employee', detail: 'plans.required.employee-detail' });
     return;
   }
