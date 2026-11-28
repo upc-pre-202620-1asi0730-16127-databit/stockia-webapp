@@ -501,6 +501,17 @@
       "pending-detail": "Your plan updates as soon as Stripe notifies us. Refresh in a moment.",
       "cancelled": "You left Stripe without finishing. Nothing was charged."
     },
+    "usage": {
+      "title": "What you use of your plan",
+      "users": "Users",
+      "inventoryItems": "Supplies",
+      "recipes": "Dishes",
+      "salesThisMonth": "Sales this month",
+      "forecastsThisMonth": "Forecasts this month",
+      "of": "{used} of {limit}",
+      "unlimited": "{used} · no limit",
+      "full": "Limit reached. Upgrade your plan to add more."
+    },
     "upgrade": {
       "title-limit": "You reached the limit of your plan",
       "title-feature": "This is not included in your plan",
