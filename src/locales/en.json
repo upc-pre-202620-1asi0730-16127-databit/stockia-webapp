@@ -501,6 +501,33 @@
       "pending-detail": "Your plan updates as soon as Stripe notifies us. Refresh in a moment.",
       "cancelled": "You left Stripe without finishing. Nothing was charged."
     },
+    "upgrade": {
+      "title-limit": "You reached the limit of your plan",
+      "title-feature": "This is not included in your plan",
+      "limit-detail": "Your plan allows up to {limit} {resource}, and you already use {current}.",
+      "feature-detail": "{feature} is not part of your current plan.",
+      "upgrade-to": "Upgrade to {plan} to continue.",
+      "upgrade-generic": "Upgrade your plan to continue.",
+      "ask-admin": "Ask the Administrator to upgrade the plan.",
+      "see-plans": "See plans",
+      "dismiss": "Not now",
+      "limits": {
+        "Users": "users",
+        "InventoryItems": "supplies",
+        "Recipes": "dishes",
+        "SalesPerMonth": "sales per month",
+        "ForecastsPerMonth": "forecasts per month"
+      },
+      "features": {
+        "PurchaseRecommendations": "Purchase recommendations",
+        "MenuRecommendations": "Menu recommendations",
+        "SustainabilityReports": "Sustainability reports",
+        "RealtimeCriticalAlerts": "Real-time critical alerts",
+        "Automation": "Automation",
+        "ExternalIntegrations": "External integrations",
+        "PrioritySupport": "Priority support"
+      }
+    },
     "required": {
       "title": "Save your card to start",
       "detail": "We are taking you to Stripe. The Essential plan is not charged: your card is only validated.",

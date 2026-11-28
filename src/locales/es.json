@@ -501,6 +501,33 @@
       "pending-detail": "Tu plan se actualizará en cuanto Stripe nos avise. Actualiza en un momento.",
       "cancelled": "Saliste de Stripe sin terminar. No se cobró nada."
     },
+    "upgrade": {
+      "title-limit": "Llegaste al límite de tu plan",
+      "title-feature": "Esto no está incluido en tu plan",
+      "limit-detail": "Tu plan permite hasta {limit} {resource} y ya usas {current}.",
+      "feature-detail": "{feature} no forma parte de tu plan actual.",
+      "upgrade-to": "Mejora a {plan} para continuar.",
+      "upgrade-generic": "Mejora tu plan para continuar.",
+      "ask-admin": "Pide al Administrador que mejore el plan.",
+      "see-plans": "Ver planes",
+      "dismiss": "Ahora no",
+      "limits": {
+        "Users": "usuarios",
+        "InventoryItems": "insumos",
+        "Recipes": "platos",
+        "SalesPerMonth": "ventas al mes",
+        "ForecastsPerMonth": "pronósticos al mes"
+      },
+      "features": {
+        "PurchaseRecommendations": "Las recomendaciones de compra",
+        "MenuRecommendations": "Las recomendaciones de menú",
+        "SustainabilityReports": "Los reportes de sostenibilidad",
+        "RealtimeCriticalAlerts": "Las alertas críticas en tiempo real",
+        "Automation": "La automatización",
+        "ExternalIntegrations": "Las integraciones externas",
+        "PrioritySupport": "El soporte prioritario"
+      }
+    },
     "required": {
       "title": "Guarda tu tarjeta para empezar",
       "detail": "Te llevamos a Stripe. El plan Essential no se cobra: solo se valida tu tarjeta.",
