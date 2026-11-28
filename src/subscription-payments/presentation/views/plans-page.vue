@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useToast } from 'primevue/usetoast';
 import { useSubscriptionStore } from '../../application/subscription.store.js';
@@ -14,11 +15,15 @@ import PageHeader from '../../../shared/presentation/components/page-header.vue'
  */
 const { t, d } = useI18n();
 const toast = useToast();
+const route = useRoute();
+const router = useRouter();
 const { formatMoney } = useMoney();
 const subscriptionStore = useSubscriptionStore();
 
 const loading = ref(!subscriptionStore.loaded);
 const processing = ref(null);
+/** True while the page waits for Stripe to confirm to the API (the webhook can take a few seconds). */
+const confirming = ref(false);
 const billingInterval = ref(BillingInterval.MONTHLY);
 
 const intervalOptions = computed(() => [
@@ -35,7 +40,34 @@ onMounted(async () => {
   } finally {
     loading.value = false;
   }
+  await handleStripeReturn();
 });
+
+/**
+ * Stripe sends the user back to `?checkout=success|cancel`. Coming back is not a
+ * proof of payment: the plan is confirmed when the API reports it.
+ */
+async function handleStripeReturn() {
+  const outcome = route.query.checkout;
+  if (outcome !== 'success' && outcome !== 'cancel') return;
+  router.replace({ query: {} });
+  if (outcome === 'cancel') {
+    subscriptionStore.discardPendingCheckout();
+    toast.add({ severity: 'info', summary: t('plans.return.cancelled'), life: 4000 });
+    return;
+  }
+  confirming.value = true;
+  try {
+    const confirmed = await subscriptionStore.confirmCheckoutReturn();
+    toast.add(confirmed
+      ? { severity: 'success', summary: t('plans.return.confirmed'), life: 4000 }
+      : { severity: 'warn', summary: t('plans.return.pending'), detail: t('plans.return.pending-detail'), life: 7000 });
+  } catch (error) {
+    toast.add({ severity: 'error', summary: t(toErrorMessage(error, 'errors.load').code), life: 4000 });
+  } finally {
+    confirming.value = false;
+  }
+}
 
 /** Is this the plan (and billing interval) the restaurant already has confirmed? */
 function isCurrent(plan) {
@@ -75,9 +107,13 @@ async function choose(plan) {
     {{ t('plans.renews-on', { date: d(new Date(`${subscriptionStore.current.renewalDate}T00:00:00`), 'date') }) }}
   </p>
 
+  <pv-message v-if="confirming" severity="info" :closable="false" class="mb-3" role="status">
+    <i class="pi pi-spin pi-spinner" aria-hidden="true" /> {{ t('plans.return.confirming') }}
+  </pv-message>
+
   <div class="interval-switch" role="group" :aria-label="t('plans.interval.label')">
     <pv-select-button v-model="billingInterval" :options="intervalOptions" option-label="label" option-value="value"
-      :allow-empty="false" :disabled="processing !== null" />
+      :allow-empty="false" :disabled="processing !== null || confirming" />
   </div>
 
   <div v-if="loading" class="flex justify-content-center p-5" role="status" :aria-label="t('common.loading')">
@@ -103,7 +139,7 @@ async function choose(plan) {
         <p v-if="plan.isFree" class="form-hint mb-2">{{ t('plans.free-card-note') }}</p>
         <div class="plan-actions">
           <pv-button :label="actionLabel(plan)" icon="pi pi-credit-card"
-            :loading="processing === plan.id" :disabled="processing !== null || isCurrent(plan)"
+            :loading="processing === plan.id" :disabled="processing !== null || confirming || isCurrent(plan)"
             :aria-label="t('plans.choose-plan', { plan: plan.name })" @click="choose(plan)" />
         </div>
       </article>
