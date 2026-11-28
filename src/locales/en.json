@@ -473,17 +473,35 @@
   },
   "plans": {
     "title": "Upgrade plan",
-    "description": "Compare the plans and pay or renew your subscription with Stripe or PayPal.",
+    "description": "Compare the plans and pay or renew your subscription with Stripe. Paid plans are charged by Stripe; the Essential plan only asks for a card.",
     "catalog": "Available plans",
     "active": "Active plan: {plan}",
     "current": "Your current plan",
     "renews-on": "Your subscription renews on {date}.",
     "most-popular": "Most popular",
     "per-month": "/month",
-    "pay-with": "Pay with {provider}",
-    "pay-plan-with": "Pay the {plan} plan with {provider}",
+    "per-year": "/year",
+    "interval": {
+      "label": "Billing period",
+      "monthly": "Monthly",
+      "annual": "Annual"
+    },
+    "annual-saving": "You save {percent}% compared with paying 12 months.",
+    "pay-with-stripe": "Pay with Stripe",
+    "save-card": "Save my card",
+    "switch-to-free": "Switch to this plan",
+    "choose-plan": "Choose the {plan} plan",
+    "free-card-note": "No charge: Stripe only validates your card (S/ 0.00).",
     "activated": "The {plan} plan is active.",
-    "simulated-note": "Simulated payment: no real charges are processed."
+    "stripe-note": "Payments are processed by Stripe on its own secure page. StockIA never sees your card number.",
+    "errors": {
+      "plan-not-found": "That plan does not exist.",
+      "subscription-not-found": "Your restaurant has no subscription yet.",
+      "already-on-plan": "You are already on that plan.",
+      "card-not-linked": "Save a card first to change your plan.",
+      "gateway-unavailable": "Payments are not available right now. Try again later.",
+      "gateway-error": "Stripe could not process the request. Try again in a moment."
+    }
   },
   "dashboard": {
     "greeting": "Hello, {name}",

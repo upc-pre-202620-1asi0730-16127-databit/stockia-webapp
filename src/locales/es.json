@@ -473,17 +473,35 @@
   },
   "plans": {
     "title": "Mejorar plan",
-    "description": "Compara los planes y paga o renueva tu suscripción con Stripe o PayPal.",
+    "description": "Compara los planes y paga o renueva tu suscripción con Stripe. Los planes de pago los cobra Stripe; el plan Essential solo pide una tarjeta.",
     "catalog": "Planes disponibles",
     "active": "Plan activo: {plan}",
     "current": "Tu plan actual",
     "renews-on": "Tu suscripción se renueva el {date}.",
     "most-popular": "Más popular",
     "per-month": "/mes",
-    "pay-with": "Pagar con {provider}",
-    "pay-plan-with": "Pagar el plan {plan} con {provider}",
+    "per-year": "/año",
+    "interval": {
+      "label": "Periodo de cobro",
+      "monthly": "Mensual",
+      "annual": "Anual"
+    },
+    "annual-saving": "Ahorras {percent}% frente a pagar 12 meses.",
+    "pay-with-stripe": "Pagar con Stripe",
+    "save-card": "Guardar mi tarjeta",
+    "switch-to-free": "Cambiar a este plan",
+    "choose-plan": "Elegir el plan {plan}",
+    "free-card-note": "Sin cobro: Stripe solo valida tu tarjeta (S/ 0.00).",
     "activated": "El plan {plan} está activo.",
-    "simulated-note": "Pago simulado: no se procesan cobros reales."
+    "stripe-note": "Los pagos los procesa Stripe en su propia página segura. StockIA nunca ve el número de tu tarjeta.",
+    "errors": {
+      "plan-not-found": "Ese plan no existe.",
+      "subscription-not-found": "Tu restaurante aún no tiene una suscripción.",
+      "already-on-plan": "Ya estás en ese plan.",
+      "card-not-linked": "Guarda primero una tarjeta para cambiar de plan.",
+      "gateway-unavailable": "Los pagos no están disponibles ahora. Inténtalo más tarde.",
+      "gateway-error": "Stripe no pudo procesar la solicitud. Inténtalo de nuevo en un momento."
+    }
   },
   "dashboard": {
     "greeting": "Hola, {name}",
