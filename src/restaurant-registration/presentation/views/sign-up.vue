@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useToast } from 'primevue/usetoast';
 import { useRestaurantRegistrationStore } from '../../application/restaurant-registration.store.js';
+import { useSubscriptionStore } from '../../../subscription-payments/application/subscription.store.js';
 import { toErrorMessage } from '../../../shared/domain/model/business-rule-error.js';
 import { PASSWORD_MIN_LENGTH, email, matches, minLength, required, strongPassword, validate } from '../../../shared/presentation/validation.js';
 import AuthLayout from '../../../iam/presentation/components/auth-layout.vue';
@@ -23,6 +24,7 @@ const { t } = useI18n();
 const router = useRouter();
 const toast = useToast();
 const restaurantRegistrationStore = useRestaurantRegistrationStore();
+const subscriptionStore = useSubscriptionStore();
 
 const FIELD_IDS = {
   fullName: 'sign-up-full-name',
@@ -64,13 +66,29 @@ async function submit() {
   try {
     await restaurantRegistrationStore.register(form);
     toast.add({ severity: 'success', summary: t('auth.sign-up.welcome', { name: form.fullName.trim() }), life: 3000 });
-    router.push({ name: 'dashboard' });
+    await saveCardAtStripe();
   } catch (error) {
     errorMessage.value = toErrorMessage(error, 'auth.sign-up.error');
     toast.add({ severity: 'error', summary: t('auth.errors.sign-up-failed'), detail: t(errorMessage.value.code, errorMessage.value.params), life: 5000 });
   } finally {
     loading.value = false;
   }
+}
+
+/**
+ * The new restaurant starts on the Essential plan, which is never charged but
+ * needs a card to validate the account. Right after registering the user goes
+ * to Stripe to save it; if Stripe cannot be opened, the plans page offers it again.
+ */
+async function saveCardAtStripe() {
+  try {
+    if (await subscriptionStore.startCardSetup()) return;
+  } catch {
+    toast.add({ severity: 'warn', summary: t('plans.required.failed'), life: 5000 });
+    router.push({ name: 'settings-plans' });
+    return;
+  }
+  router.push({ name: 'dashboard' });
 }
 </script>
 
