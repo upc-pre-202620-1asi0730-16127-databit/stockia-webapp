@@ -38,6 +38,9 @@ export class SubscriptionAssembler {
       status: entity.status,
       renewalDate: entity.renewalDate,
       paymentMethod: entity.paymentMethod,
+      billingInterval: entity.billingInterval,
+      hasCardOnFile: entity.hasCardOnFile,
+      cancelAtPeriodEnd: entity.cancelAtPeriodEnd,
     };
   }
 }
