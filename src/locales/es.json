@@ -176,6 +176,7 @@
       "wrong-current-password": "La contraseña actual no es correcta.",
       "same-password": "La nueva contraseña debe ser distinta de la actual.",
       "admin-only": "Solo un Administrador puede hacer esto.",
+      "account-suspended": "Tu cuenta está suspendida porque el plan de tu restaurante permite menos usuarios. Pide al Administrador que mejore el plan.",
       "account-locked": "Tu cuenta está bloqueada {minutes} minuto(s) más por 5 contraseñas incorrectas. Inténtalo más tarde o recupera tu contraseña.",
       "invalid-credentials-attempts": "Correo o contraseña incorrectos. Intentos restantes antes de bloquear la cuenta: {count}.",
       "invalid-reset-code": "El enlace de recuperación no es válido o ya venció. Solicita uno nuevo."
@@ -743,6 +744,8 @@
     }
   },
   "savings": {
+    "locked": "El ahorro semanal es parte de los planes Starter y Professional. Mejora tu plan para ver cuánto ahorras cada semana.",
+    "locked-action": "Ver planes",
     "title": "Ahorro semanal",
     "period": "Del {from} al {to}",
     "estimated": "Ahorro estimado",

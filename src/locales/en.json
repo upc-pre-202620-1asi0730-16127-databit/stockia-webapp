@@ -176,6 +176,7 @@
       "wrong-current-password": "The current password is not correct.",
       "same-password": "The new password must be different from the current one.",
       "admin-only": "Only an Administrator can do this.",
+      "account-suspended": "Your account is suspended because the plan of your restaurant allows fewer users. Ask the Administrator to upgrade the plan.",
       "account-locked": "Your account is locked for {minutes} more minute(s) after 5 wrong passwords. Try again later or reset your password.",
       "invalid-credentials-attempts": "Incorrect email or password. Attempts left before the account is locked: {count}.",
       "invalid-reset-code": "The recovery link is not valid or has expired. Request a new one."
@@ -743,6 +744,8 @@
     }
   },
   "savings": {
+    "locked": "Weekly savings are part of the Starter and Professional plans. Upgrade to see how much you save each week.",
+    "locked-action": "See plans",
     "title": "Weekly savings",
     "period": "{from} to {to}",
     "estimated": "Estimated savings",
