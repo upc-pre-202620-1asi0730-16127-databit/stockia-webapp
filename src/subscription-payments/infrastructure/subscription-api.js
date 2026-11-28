@@ -8,8 +8,8 @@ const subscriptionsEndpointPath = import.meta.env.VITE_SUBSCRIPTIONS_ENDPOINT_PA
  * Infrastructure adapter of the Subscription & Payments Bounded Context.
  *
  * @remarks
- * The Stripe / PayPal checkout is simulated by the API (SimulatedPaymentGateway):
- * no real payment is processed.
+ * Payments are processed by Stripe (hosted Checkout): the API only returns the
+ * Stripe URL to go to, and the plan changes when Stripe confirms to the API.
  */
 export class SubscriptionApi extends BaseApi {
   #plansEndpoint;
@@ -26,6 +26,14 @@ export class SubscriptionApi extends BaseApi {
   /** Subscription of the signed-in restaurant (Administrator only). */
   getCurrentSubscription() { return this.#subscriptionsEndpoint.getPath('current'); }
 
-  /** @param {{planId: number, paymentMethod: string}} choice simulated Stripe / PayPal checkout */
-  choosePlan(choice) { return this.#subscriptionsEndpoint.create(choice); }
+  /**
+   * Starts the card setup (free plan, no charge) or the payment (paid plan) at Stripe.
+   *
+   * @param {{planId: number, billingInterval: string}} choice
+   * @returns {Promise<import('axios').AxiosResponse<{url: string|null}>>} a null url means the change was applied without leaving the app
+   */
+  createCheckoutSession(choice) { return this.#subscriptionsEndpoint.post('checkout-sessions', choice); }
+
+  /** Stripe billing portal: change the card or cancel the plan. */
+  createPortalSession() { return this.#subscriptionsEndpoint.post('portal-session'); }
 }
