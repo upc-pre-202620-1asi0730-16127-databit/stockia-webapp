@@ -505,7 +505,7 @@
       "title-limit": "Llegaste al límite de tu plan",
       "title-feature": "Esto no está incluido en tu plan",
       "limit-detail": "Tu plan permite hasta {limit} {resource} y ya usas {current}.",
-      "feature-detail": "{feature} no forma parte de tu plan actual.",
+      "feature-detail": "Tu plan actual no incluye esta función: {feature}.",
       "upgrade-to": "Mejora a {plan} para continuar.",
       "upgrade-generic": "Mejora tu plan para continuar.",
       "ask-admin": "Pide al Administrador que mejore el plan.",
@@ -519,13 +519,13 @@
         "ForecastsPerMonth": "pronósticos al mes"
       },
       "features": {
-        "PurchaseRecommendations": "Las recomendaciones de compra",
-        "MenuRecommendations": "Las recomendaciones de menú",
-        "SustainabilityReports": "Los reportes de sostenibilidad",
-        "RealtimeCriticalAlerts": "Las alertas críticas en tiempo real",
-        "Automation": "La automatización",
-        "ExternalIntegrations": "Las integraciones externas",
-        "PrioritySupport": "El soporte prioritario"
+        "PurchaseRecommendations": "Recomendaciones de compra",
+        "MenuRecommendations": "Recomendaciones de menú",
+        "SustainabilityReports": "Reportes de sostenibilidad",
+        "RealtimeCriticalAlerts": "Alertas críticas en tiempo real",
+        "Automation": "Automatización",
+        "ExternalIntegrations": "Integraciones externas",
+        "PrioritySupport": "Soporte prioritario"
       }
     },
     "required": {

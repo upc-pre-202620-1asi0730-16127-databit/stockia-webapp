@@ -505,7 +505,7 @@
       "title-limit": "You reached the limit of your plan",
       "title-feature": "This is not included in your plan",
       "limit-detail": "Your plan allows up to {limit} {resource}, and you already use {current}.",
-      "feature-detail": "{feature} is not part of your current plan.",
+      "feature-detail": "Your current plan does not include this feature: {feature}.",
       "upgrade-to": "Upgrade to {plan} to continue.",
       "upgrade-generic": "Upgrade your plan to continue.",
       "ask-admin": "Ask the Administrator to upgrade the plan.",
