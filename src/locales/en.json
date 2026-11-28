@@ -494,6 +494,13 @@
     "free-card-note": "No charge: Stripe only validates your card (S/ 0.00).",
     "activated": "The {plan} plan is active.",
     "stripe-note": "Payments are processed by Stripe on its own secure page. StockIA never sees your card number.",
+    "return": {
+      "confirming": "Confirming with Stripe… this can take a few seconds.",
+      "confirmed": "Stripe confirmed it. Your plan is up to date.",
+      "pending": "Stripe has not confirmed yet.",
+      "pending-detail": "Your plan updates as soon as Stripe notifies us. Refresh in a moment.",
+      "cancelled": "You left Stripe without finishing. Nothing was charged."
+    },
     "errors": {
       "plan-not-found": "That plan does not exist.",
       "subscription-not-found": "Your restaurant has no subscription yet.",
