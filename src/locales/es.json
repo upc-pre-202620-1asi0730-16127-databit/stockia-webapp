@@ -98,7 +98,7 @@
       "alerts": "Alertas de stock bajo y vencimiento por WhatsApp y correo",
       "admin-role": "Rol Administrador con acceso completo",
       "invite-team": "Invita luego a tu equipo como Empleados",
-      "free-plan": "Sin tarjeta de crédito para el plan Esencial"
+      "free-plan": "El plan Esencial nunca se cobra: Stripe solo valida tu tarjeta"
     },
     "sign-in": {
       "headline": "Inventario inteligente para tu restaurante",

@@ -98,7 +98,7 @@
       "alerts": "Low-stock and expiration alerts by WhatsApp and email",
       "admin-role": "Administrator role with full access",
       "invite-team": "Invite your team later as Employees",
-      "free-plan": "No credit card needed for the Essential plan"
+      "free-plan": "The Essential plan is never charged: Stripe only validates your card"
     },
     "sign-in": {
       "headline": "Smart inventory for your restaurant",
