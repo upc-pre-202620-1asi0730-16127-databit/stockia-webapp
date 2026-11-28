@@ -1,7 +1,9 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useToast } from 'primevue/usetoast';
 import { useSubscriptionStore } from '../../application/subscription.store.js';
+import { toErrorMessage } from '../../../shared/domain/model/business-rule-error.js';
 import { useMoney } from '../../../shared/presentation/composables/use-money.js';
 
 /**
@@ -13,11 +15,13 @@ import { useMoney } from '../../../shared/presentation/composables/use-money.js'
  * subscription type); the parent view decides whether to render it.
  */
 const { t, d } = useI18n();
+const toast = useToast();
 const { formatMoney } = useMoney();
 const subscriptionStore = useSubscriptionStore();
 
 const loading = ref(!subscriptionStore.loaded);
 const failed = ref(false);
+const openingPortal = ref(false);
 
 onMounted(async () => {
   try {
@@ -28,6 +32,17 @@ onMounted(async () => {
     loading.value = false;
   }
 });
+
+/** Stripe billing portal: change the card or cancel the paid plan. */
+async function openPortal() {
+  openingPortal.value = true;
+  try {
+    await subscriptionStore.openBillingPortal();
+  } catch (error) {
+    toast.add({ severity: 'error', summary: t(toErrorMessage(error, 'errors.save').code), life: 4000 });
+    openingPortal.value = false;
+  }
+}
 </script>
 
 <template>
@@ -50,21 +65,26 @@ onMounted(async () => {
         </div>
         <div v-if="subscriptionStore.currentPlan">
           <dt>{{ t('settings.subscription.price') }}</dt>
-          <dd>{{ formatMoney(subscriptionStore.currentPlan.monthlyPrice) }} {{ t('plans.per-month') }}</dd>
+          <dd>
+            {{ formatMoney(subscriptionStore.currentPlan.priceFor(subscriptionStore.current?.billingInterval)) }}
+            {{ subscriptionStore.current?.billingInterval === 'ANNUAL' && !subscriptionStore.currentPlan.isFree ? t('plans.per-year') : t('plans.per-month') }}
+          </dd>
         </div>
         <div v-if="subscriptionStore.current">
           <dt>{{ t('settings.subscription.status') }}</dt>
-          <dd><pv-tag :severity="subscriptionStore.current.status === 'ACTIVE' ? 'success' : 'warn'" :value="t(`settings.subscription.statuses.${subscriptionStore.current.status}`)" /></dd>
+          <dd><pv-tag :severity="subscriptionStore.current.status === 'ACTIVE' ? 'success' : subscriptionStore.current.isIncomplete ? 'danger' : 'warn'" :value="t(`settings.subscription.statuses.${subscriptionStore.current.status}`)" /></dd>
         </div>
         <div v-if="subscriptionStore.current?.renewalDate">
-          <dt>{{ t('settings.subscription.renewal') }}</dt>
+          <dt>{{ subscriptionStore.current.cancelAtPeriodEnd ? t('settings.subscription.ends') : t('settings.subscription.renewal') }}</dt>
           <dd>{{ d(new Date(`${subscriptionStore.current.renewalDate}T00:00:00`), 'date') }}</dd>
         </div>
         <div v-if="subscriptionStore.current">
           <dt>{{ t('settings.subscription.payment') }}</dt>
-          <dd>{{ subscriptionStore.current.paymentMethod === 'PAYPAL' ? 'PayPal' : 'Stripe' }}</dd>
+          <dd>{{ subscriptionStore.current.hasCardOnFile ? t('settings.subscription.card-saved') : t('settings.subscription.card-missing') }}</dd>
         </div>
       </dl>
+      <pv-button v-if="subscriptionStore.current?.hasCardOnFile" :label="t('settings.subscription.manage-billing')" icon="pi pi-external-link"
+        severity="secondary" outlined class="billing-link" :loading="openingPortal" @click="openPortal" />
       <router-link to="/app/settings/plans" class="p-button p-component p-button-outlined upgrade-link">
         <i class="pi pi-star" aria-hidden="true" />
         <span>{{ t('nav.settings-plans') }}</span>
@@ -75,4 +95,5 @@ onMounted(async () => {
 
 <style scoped>
 .upgrade-link { display: inline-flex; gap: .5rem; text-decoration: none; margin-top: .5rem; }
+.billing-link { margin: .5rem .5rem 0 0; }
 </style>

@@ -98,7 +98,7 @@
       "alerts": "Alertas de stock bajo y vencimiento por WhatsApp y correo",
       "admin-role": "Rol Administrador con acceso completo",
       "invite-team": "Invita luego a tu equipo como Empleados",
-      "free-plan": "Sin tarjeta de crédito para el plan Esencial"
+      "free-plan": "El plan Esencial nunca se cobra: Stripe solo valida tu tarjeta"
     },
     "sign-in": {
       "headline": "Inventario inteligente para tu restaurante",
@@ -473,17 +473,49 @@
   },
   "plans": {
     "title": "Mejorar plan",
-    "description": "Compara los planes y paga o renueva tu suscripción con Stripe o PayPal.",
+    "description": "Compara los planes y paga o renueva tu suscripción con Stripe. Los planes de pago los cobra Stripe; el plan Essential solo pide una tarjeta.",
     "catalog": "Planes disponibles",
     "active": "Plan activo: {plan}",
     "current": "Tu plan actual",
     "renews-on": "Tu suscripción se renueva el {date}.",
     "most-popular": "Más popular",
     "per-month": "/mes",
-    "pay-with": "Pagar con {provider}",
-    "pay-plan-with": "Pagar el plan {plan} con {provider}",
+    "per-year": "/año",
+    "interval": {
+      "label": "Periodo de cobro",
+      "monthly": "Mensual",
+      "annual": "Anual"
+    },
+    "annual-saving": "Ahorras {percent}% frente a pagar 12 meses.",
+    "pay-with-stripe": "Pagar con Stripe",
+    "save-card": "Guardar mi tarjeta",
+    "switch-to-free": "Cambiar a este plan",
+    "choose-plan": "Elegir el plan {plan}",
+    "free-card-note": "Sin cobro: Stripe solo valida tu tarjeta (S/ 0.00).",
     "activated": "El plan {plan} está activo.",
-    "simulated-note": "Pago simulado: no se procesan cobros reales."
+    "stripe-note": "Los pagos los procesa Stripe en su propia página segura. StockIA nunca ve el número de tu tarjeta.",
+    "return": {
+      "confirming": "Confirmando con Stripe… puede tardar unos segundos.",
+      "confirmed": "Stripe lo confirmó. Tu plan está al día.",
+      "pending": "Stripe aún no lo confirma.",
+      "pending-detail": "Tu plan se actualizará en cuanto Stripe nos avise. Actualiza en un momento.",
+      "cancelled": "Saliste de Stripe sin terminar. No se cobró nada."
+    },
+    "required": {
+      "title": "Guarda tu tarjeta para empezar",
+      "detail": "Te llevamos a Stripe. El plan Essential no se cobra: solo se valida tu tarjeta.",
+      "failed": "No pudimos abrir Stripe. Inténtalo de nuevo desde Mejorar plan.",
+      "employee": "Tu restaurante aún no confirmó su tarjeta",
+      "employee-detail": "Pide al Administrador que guarde la tarjeta en Mejorar plan."
+    },
+    "errors": {
+      "plan-not-found": "Ese plan no existe.",
+      "subscription-not-found": "Tu restaurante aún no tiene una suscripción.",
+      "already-on-plan": "Ya estás en ese plan.",
+      "card-not-linked": "Guarda primero una tarjeta para cambiar de plan.",
+      "gateway-unavailable": "Los pagos no están disponibles ahora. Inténtalo más tarde.",
+      "gateway-error": "Stripe no pudo procesar la solicitud. Inténtalo de nuevo en un momento."
+    }
   },
   "dashboard": {
     "greeting": "Hola, {name}",
@@ -551,10 +583,15 @@
       "renewal": "Se renueva el",
       "payment": "Método de pago",
       "none": "Aún sin plan",
+      "ends": "Termina el",
+      "card-saved": "Tarjeta guardada en Stripe",
+      "card-missing": "Aún sin tarjeta guardada",
+      "manage-billing": "Gestionar facturación en Stripe",
       "statuses": {
         "ACTIVE": "Activa",
         "PAST_DUE": "Pago pendiente",
-        "CANCELED": "Cancelada"
+        "CANCELED": "Cancelada",
+        "INCOMPLETE": "Tarjeta pendiente"
       }
     }
   },
