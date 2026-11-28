@@ -176,6 +176,7 @@
       "wrong-current-password": "The current password is not correct.",
       "same-password": "The new password must be different from the current one.",
       "admin-only": "Only an Administrator can do this.",
+      "account-suspended": "Your account is suspended because the plan of your restaurant allows fewer users. Ask the Administrator to upgrade the plan.",
       "account-locked": "Your account is locked for {minutes} more minute(s) after 5 wrong passwords. Try again later or reset your password.",
       "invalid-credentials-attempts": "Incorrect email or password. Attempts left before the account is locked: {count}.",
       "invalid-reset-code": "The recovery link is not valid or has expired. Request a new one."
@@ -501,6 +502,44 @@
       "pending-detail": "Your plan updates as soon as Stripe notifies us. Refresh in a moment.",
       "cancelled": "You left Stripe without finishing. Nothing was charged."
     },
+    "usage": {
+      "title": "What you use of your plan",
+      "users": "Users",
+      "inventoryItems": "Supplies",
+      "recipes": "Dishes",
+      "salesThisMonth": "Sales this month",
+      "forecastsThisMonth": "Forecasts this month",
+      "of": "{used} of {limit}",
+      "unlimited": "{used} · no limit",
+      "full": "Limit reached. Upgrade your plan to add more."
+    },
+    "upgrade": {
+      "title-limit": "You reached the limit of your plan",
+      "title-feature": "This is not included in your plan",
+      "limit-detail": "Your plan allows up to {limit} {resource}, and you already use {current}.",
+      "feature-detail": "Your current plan does not include this feature: {feature}.",
+      "upgrade-to": "Upgrade to {plan} to continue.",
+      "upgrade-generic": "Upgrade your plan to continue.",
+      "ask-admin": "Ask the Administrator to upgrade the plan.",
+      "see-plans": "See plans",
+      "dismiss": "Not now",
+      "limits": {
+        "Users": "users",
+        "InventoryItems": "supplies",
+        "Recipes": "dishes",
+        "SalesPerMonth": "sales per month",
+        "ForecastsPerMonth": "forecasts per month"
+      },
+      "features": {
+        "PurchaseRecommendations": "Purchase recommendations",
+        "MenuRecommendations": "Menu recommendations",
+        "SustainabilityReports": "Sustainability reports",
+        "RealtimeCriticalAlerts": "Real-time critical alerts",
+        "Automation": "Automation",
+        "ExternalIntegrations": "External integrations",
+        "PrioritySupport": "Priority support"
+      }
+    },
     "required": {
       "title": "Save your card to start",
       "detail": "We are taking you to Stripe. The Essential plan is not charged: your card is only validated.",
@@ -705,6 +744,8 @@
     }
   },
   "savings": {
+    "locked": "Weekly savings are part of the Starter and Professional plans. Upgrade to see how much you save each week.",
+    "locked-action": "See plans",
     "title": "Weekly savings",
     "period": "{from} to {to}",
     "estimated": "Estimated savings",

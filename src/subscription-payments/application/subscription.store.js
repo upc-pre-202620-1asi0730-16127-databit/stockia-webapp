@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import { SubscriptionApi } from '../infrastructure/subscription-api.js';
-import { PlanAssembler, SubscriptionAssembler } from '../infrastructure/subscription.assembler.js';
+import { PlanAssembler, PlanUsageAssembler, SubscriptionAssembler } from '../infrastructure/subscription.assembler.js';
 import { Plan } from '../domain/model/plan.entity.js';
 import { BillingInterval } from '../domain/model/subscription.entity.js';
 import { toBusinessRuleError } from '../../shared/infrastructure/api-error.js';
@@ -56,6 +56,8 @@ export const useSubscriptionStore = defineStore('subscription', () => {
   const plans = ref([]);
   /** @type {import('vue').Ref<Subscription|null>} */
   const current = ref(null);
+  /** @type {import('vue').Ref<import('../domain/model/plan-usage.entity.js').PlanUsage|null>} */
+  const usage = ref(null);
   const loaded = ref(false);
 
   const currentPlan = computed(() => plans.value.find((plan) => plan.id === current.value?.planId) ?? null);
@@ -68,6 +70,12 @@ export const useSubscriptionStore = defineStore('subscription', () => {
     plans.value = PlanAssembler.toEntitiesFromResponse(plansResponse);
     current.value = subscriptionResponse.data ? SubscriptionAssembler.toEntityFromResource(subscriptionResponse.data) : null;
     loaded.value = true;
+  }
+
+  /** What the restaurant has used of each cap of its plan (the meters of "Upgrade plan"). */
+  async function loadUsage() {
+    const { data } = await subscriptionApi.getUsage();
+    usage.value = PlanUsageAssembler.toEntityFromResource(data);
   }
 
   /**
@@ -153,7 +161,7 @@ export const useSubscriptionStore = defineStore('subscription', () => {
   }
 
   return {
-    plans, current, loaded, currentPlan, load, startCheckout, startCardSetup, openBillingPortal, waitForConfirmation,
+    plans, current, usage, loaded, currentPlan, load, loadUsage, startCheckout, startCardSetup, openBillingPortal, waitForConfirmation,
     confirmCheckoutReturn, discardPendingCheckout,
   };
 });

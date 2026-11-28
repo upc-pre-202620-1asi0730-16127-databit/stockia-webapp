@@ -14,6 +14,7 @@ export const INVITATION_TEMPORARY_PASSWORD = 'stockia123';
 /** API error codes (problem title) → i18n keys of this context. */
 const IAM_ERRORS = {
   InvalidCredentials: 'iam.errors.invalid-credentials',
+  AccountSuspended: 'iam.errors.account-suspended',
   EmailAlreadyTaken: 'iam.errors.email-taken',
   CurrentPasswordInvalid: 'iam.errors.wrong-current-password',
   SamePassword: 'iam.errors.same-password',

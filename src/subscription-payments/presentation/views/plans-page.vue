@@ -8,6 +8,7 @@ import { BillingInterval } from '../../domain/model/subscription.entity.js';
 import { toErrorMessage } from '../../../shared/domain/model/business-rule-error.js';
 import { useMoney } from '../../../shared/presentation/composables/use-money.js';
 import PageHeader from '../../../shared/presentation/components/page-header.vue';
+import PlanUsageMeters from '../components/plan-usage-meters.vue';
 
 /**
  * Plans view: choose or change the subscription plan. The card (free plan) and
@@ -32,6 +33,8 @@ const intervalOptions = computed(() => [
 ]);
 
 onMounted(async () => {
+  // The meters are a help, not the page: if they fail to load, the plans are still shown.
+  subscriptionStore.loadUsage().catch(() => {});
   try {
     await subscriptionStore.load();
     if (subscriptionStore.current?.billingInterval) billingInterval.value = subscriptionStore.current.billingInterval;
@@ -59,6 +62,7 @@ async function handleStripeReturn() {
   confirming.value = true;
   try {
     const confirmed = await subscriptionStore.confirmCheckoutReturn();
+    if (confirmed) subscriptionStore.loadUsage().catch(() => {}); // The limits of the new plan apply now.
     toast.add(confirmed
       ? { severity: 'success', summary: t('plans.return.confirmed'), life: 4000 }
       : { severity: 'warn', summary: t('plans.return.pending'), detail: t('plans.return.pending-detail'), life: 7000 });
@@ -106,6 +110,8 @@ async function choose(plan) {
   <p v-if="subscriptionStore.current?.renewalDate" class="mb-4">
     {{ t('plans.renews-on', { date: d(new Date(`${subscriptionStore.current.renewalDate}T00:00:00`), 'date') }) }}
   </p>
+
+  <plan-usage-meters v-if="subscriptionStore.usage" :usage="subscriptionStore.usage" class="mb-4" />
 
   <pv-message v-if="confirming" severity="info" :closable="false" class="mb-3" role="status">
     <i class="pi pi-spin pi-spinner" aria-hidden="true" /> {{ t('plans.return.confirming') }}

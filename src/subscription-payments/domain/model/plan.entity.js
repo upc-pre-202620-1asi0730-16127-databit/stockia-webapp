@@ -1,4 +1,5 @@
 import { BillingInterval } from './subscription.entity.js';
+import { PlanEntitlements } from './plan-entitlements.entity.js';
 
 /**
  * @typedef {Object} PlanProps
@@ -7,6 +8,7 @@ import { BillingInterval } from './subscription.entity.js';
  * @property {number} [monthlyPrice] in soles (PEN)
  * @property {number} [annualPrice] in soles (PEN), already discounted by the API
  * @property {string[]} [features]
+ * @property {PlanEntitlements} [entitlements] limits and capabilities of the plan
  * @property {boolean} [highlighted]
  */
 
@@ -17,12 +19,13 @@ export class Plan {
   /**
    * @param {PlanProps} [props]
    */
-  constructor({ id = 0, name = '', monthlyPrice = 0, annualPrice = 0, features = [], highlighted = false } = {}) {
+  constructor({ id = 0, name = '', monthlyPrice = 0, annualPrice = 0, features = [], entitlements = new PlanEntitlements(), highlighted = false } = {}) {
     this.id = id;
     this.name = name;
     this.monthlyPrice = Number(monthlyPrice);
     this.annualPrice = Number(annualPrice);
     this.features = [...features];
+    this.entitlements = entitlements;
     this.highlighted = highlighted;
   }
 

@@ -11,5 +11,6 @@ export class AnalyticsDashboardApi extends BaseApi {
         this.#dashboardEndpoint = new BaseEndpoint(this, dashboardEndpointPath);
     }
 
-    getWeeklySavings() { return this.#dashboardEndpoint.getPath('weekly-savings'); }
+    /** A plan without sustainability reports answers 402: the card explains it, so no upgrade dialog on top. */
+    getWeeklySavings() { return this.#dashboardEndpoint.getPath('weekly-savings', { silentPlanErrors: true }); }
 }

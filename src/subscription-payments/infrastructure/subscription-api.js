@@ -26,6 +26,9 @@ export class SubscriptionApi extends BaseApi {
   /** Subscription of the signed-in restaurant (Administrator only). */
   getCurrentSubscription() { return this.#subscriptionsEndpoint.getPath('current'); }
 
+  /** What the restaurant has used of each cap of its plan (Administrator only). */
+  getUsage() { return this.#subscriptionsEndpoint.getPath('usage'); }
+
   /**
    * Starts the card setup (free plan, no charge) or the payment (paid plan) at Stripe.
    *
