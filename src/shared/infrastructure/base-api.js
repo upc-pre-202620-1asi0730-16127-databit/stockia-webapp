@@ -13,6 +13,18 @@ export const SESSION_EXPIRED_EVENT = 'stockia:session-expired';
 export const SUBSCRIPTION_REQUIRED_EVENT = 'stockia:subscription-required';
 
 /**
+ * Event raised when the API answers 402 `PlanLimitReached` or `FeatureNotInPlan`:
+ * the plan of the restaurant does not allow what was asked. Its `detail` is the
+ * problem (`title`, `details.feature`, `details.limit`, `details.requiredPlan`).
+ * A request sent with `silentPlanErrors: true` does not raise it (a screen that
+ * explains the lock by itself, such as the weekly savings card).
+ */
+export const PLAN_UPGRADE_REQUIRED_EVENT = 'stockia:plan-upgrade-required';
+
+/** Problem titles that mean "the plan does not allow it". */
+const PLAN_ACCESS_ERRORS = ['PlanLimitReached', 'FeatureNotInPlan'];
+
+/**
  * Shared HTTP client for the StockIA Platform API (ASP.NET Core).
  *
  * @remarks
@@ -21,7 +33,9 @@ export const SUBSCRIPTION_REQUIRED_EVENT = 'stockia:subscription-required';
  * JWT of the session; a 401 on a protected endpoint raises
  * {@link SESSION_EXPIRED_EVENT}, which `app.vue` turns into a sign-out; a 402
  * `SubscriptionRequired` raises {@link SUBSCRIPTION_REQUIRED_EVENT}, which
- * `app.vue` turns into the Stripe card setup.
+ * `app.vue` turns into the Stripe card setup; a 402 `PlanLimitReached` or
+ * `FeatureNotInPlan` raises {@link PLAN_UPGRADE_REQUIRED_EVENT}, which `app.vue`
+ * turns into the upgrade dialog.
  */
 export class BaseApi {
   /** @type {import('axios').AxiosInstance} */
@@ -44,6 +58,9 @@ export class BaseApi {
       }
       if (error?.response?.status === 402 && error.response.data?.title === 'SubscriptionRequired') {
         window.dispatchEvent(new CustomEvent(SUBSCRIPTION_REQUIRED_EVENT));
+      }
+      if (error?.response?.status === 402 && PLAN_ACCESS_ERRORS.includes(error.response.data?.title) && !error.config?.silentPlanErrors) {
+        window.dispatchEvent(new CustomEvent(PLAN_UPGRADE_REQUIRED_EVENT, { detail: error.response.data }));
       }
       return Promise.reject(error);
     });
