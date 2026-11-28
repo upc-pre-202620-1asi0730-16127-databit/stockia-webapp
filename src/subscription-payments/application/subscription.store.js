@@ -22,12 +22,24 @@ const BILLING_ERRORS = {
 const CONFIRMATION_DELAY_MS = 2000;
 const CONFIRMATION_ATTEMPTS = 10;
 
+/** Session key holding the plan the user left the app to pay, to confirm it when Stripe sends them back. */
+const PENDING_CHECKOUT_KEY = 'stockia:pending-checkout';
+
 /** @param {number} ms */
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Leaves the app for a page of Stripe (hosted Checkout or billing portal). */
 function redirectTo(url) {
   window.location.assign(url);
+}
+
+/** @returns {{planId: number, billingInterval: string}|null} */
+function readPendingCheckout() {
+  try {
+    return JSON.parse(sessionStorage.getItem(PENDING_CHECKOUT_KEY) ?? 'null');
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -69,6 +81,7 @@ export const useSubscriptionStore = defineStore('subscription', () => {
     try {
       const { data } = await subscriptionApi.createCheckoutSession({ planId: plan.id, billingInterval });
       if (data.url) {
+        sessionStorage.setItem(PENDING_CHECKOUT_KEY, JSON.stringify({ planId: plan.id, billingInterval }));
         redirectTo(data.url);
         return true;
       }
@@ -118,5 +131,29 @@ export const useSubscriptionStore = defineStore('subscription', () => {
     return false;
   }
 
-  return { plans, current, loaded, currentPlan, load, startCheckout, startCardSetup, openBillingPortal, waitForConfirmation };
+  /**
+   * The user came back from Stripe: waits until the API reports the plan they left to pay
+   * (or, without a remembered plan, a subscription that is no longer incomplete).
+   *
+   * @returns {Promise<boolean>} false when Stripe had not confirmed yet
+   */
+  async function confirmCheckoutReturn() {
+    const expected = readPendingCheckout();
+    const confirmed = await waitForConfirmation((subscription) => {
+      if (!subscription || subscription.isIncomplete) return false;
+      return expected ? subscription.isOn(expected.planId, expected.billingInterval) : subscription.hasCardOnFile;
+    });
+    if (confirmed) sessionStorage.removeItem(PENDING_CHECKOUT_KEY);
+    return confirmed;
+  }
+
+  /** The user cancelled at Stripe: forget the plan they were paying. */
+  function discardPendingCheckout() {
+    sessionStorage.removeItem(PENDING_CHECKOUT_KEY);
+  }
+
+  return {
+    plans, current, loaded, currentPlan, load, startCheckout, startCardSetup, openBillingPortal, waitForConfirmation,
+    confirmCheckoutReturn, discardPendingCheckout,
+  };
 });
