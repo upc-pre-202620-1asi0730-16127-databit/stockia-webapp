@@ -501,6 +501,13 @@
       "pending-detail": "Tu plan se actualizará en cuanto Stripe nos avise. Actualiza en un momento.",
       "cancelled": "Saliste de Stripe sin terminar. No se cobró nada."
     },
+    "required": {
+      "title": "Guarda tu tarjeta para empezar",
+      "detail": "Te llevamos a Stripe. El plan Essential no se cobra: solo se valida tu tarjeta.",
+      "failed": "No pudimos abrir Stripe. Inténtalo de nuevo desde Mejorar plan.",
+      "employee": "Tu restaurante aún no confirmó su tarjeta",
+      "employee-detail": "Pide al Administrador que guarde la tarjeta en Mejorar plan."
+    },
     "errors": {
       "plan-not-found": "Ese plan no existe.",
       "subscription-not-found": "Tu restaurante aún no tiene una suscripción.",

@@ -501,6 +501,13 @@
       "pending-detail": "Your plan updates as soon as Stripe notifies us. Refresh in a moment.",
       "cancelled": "You left Stripe without finishing. Nothing was charged."
     },
+    "required": {
+      "title": "Save your card to start",
+      "detail": "We are taking you to Stripe. The Essential plan is not charged: your card is only validated.",
+      "failed": "We could not open Stripe. Try again from Upgrade plan.",
+      "employee": "Your restaurant has not confirmed its card yet",
+      "employee-detail": "Ask the Administrator to save the card in Upgrade plan."
+    },
     "errors": {
       "plan-not-found": "That plan does not exist.",
       "subscription-not-found": "Your restaurant has no subscription yet.",
