@@ -6,7 +6,8 @@ import { useToast } from 'primevue/usetoast';
 import { useRestaurantRegistrationStore } from '../../application/restaurant-registration.store.js';
 import { useSubscriptionStore } from '../../../subscription-payments/application/subscription.store.js';
 import { toErrorMessage } from '../../../shared/domain/model/business-rule-error.js';
-import { PASSWORD_MIN_LENGTH, email, matches, minLength, required, strongPassword, validate } from '../../../shared/presentation/validation.js';
+import { PASSWORD_MIN_LENGTH, accepted, email, matches, minLength, required, strongPassword, validate } from '../../../shared/presentation/validation.js';
+import Checkbox from 'primevue/checkbox';
 import AuthLayout from '../../../iam/presentation/components/auth-layout.vue';
 import FormField from '../../../shared/presentation/components/form-field.vue';
 import PasswordInput from '../../../shared/presentation/components/password-input.vue';
@@ -32,12 +33,14 @@ const FIELD_IDS = {
   email: 'sign-up-email',
   password: 'sign-up-password',
   confirmPassword: 'sign-up-confirm-password',
+  acceptedTerms: 'sign-up-terms',
 };
 
-const form = reactive({ fullName: '', restaurantName: '', email: '', password: '', confirmPassword: '' });
+const form = reactive({ fullName: '', restaurantName: '', email: '', password: '', confirmPassword: '', acceptedTerms: false });
 const submitted = ref(false);
 const loading = ref(false);
 const errorMessage = ref(null);
+const termsVisible = ref(false);
 
 const errors = computed(() => (submitted.value
   ? validate(form, {
@@ -46,6 +49,7 @@ const errors = computed(() => (submitted.value
     email: [email],
     password: [strongPassword],
     confirmPassword: [required, matches(() => form.password)],
+    acceptedTerms: [accepted()],
   })
   : {}));
 const highlights = computed(() => [t('auth.highlights.admin-role'), t('auth.highlights.invite-team'), t('auth.highlights.free-plan')]);
@@ -136,6 +140,20 @@ async function saveCardAtStripe() {
             </template>
           </form-field>
 
+          <div class="form-field terms-field">
+            <div class="terms-row">
+              <Checkbox :input-id="FIELD_IDS.acceptedTerms" v-model="form.acceptedTerms" binary
+                :invalid="Boolean(errors.acceptedTerms)" :aria-invalid="Boolean(errors.acceptedTerms)"
+                :aria-describedby="errors.acceptedTerms ? `${FIELD_IDS.acceptedTerms}-error` : undefined" aria-required="true" />
+              <label :for="FIELD_IDS.acceptedTerms" class="terms-label">
+                {{ t('auth.sign-up.terms-prefix') }}<button type="button" class="terms-link" @click="termsVisible = true">{{ t('auth.sign-up.terms-link') }}</button>{{ t('auth.sign-up.terms-and') }}<button type="button" class="terms-link" @click="termsVisible = true">{{ t('auth.sign-up.privacy-link') }}</button><span class="required-mark" aria-hidden="true"> *</span>
+              </label>
+            </div>
+            <p v-if="errors.acceptedTerms" :id="`${FIELD_IDS.acceptedTerms}-error`" class="form-error">
+              <i class="pi pi-exclamation-circle" aria-hidden="true" /> {{ t(errors.acceptedTerms.code, errors.acceptedTerms.params ?? {}) }}
+            </p>
+          </div>
+
           <pv-button type="submit" class="w-full mt-2" :label="loading ? t('auth.sign-up.submitting') : t('auth.sign-up.submit')" :loading="loading" />
           <p class="switch-link">
             {{ t('auth.sign-up.has-account') }}
@@ -144,6 +162,14 @@ async function saveCardAtStripe() {
         </form>
       </template>
     </pv-card>
+
+    <pv-dialog v-model:visible="termsVisible" modal :header="t('auth.sign-up.terms-title')" :style="{ width: '32rem' }" :breakpoints="{ '600px': '94vw' }">
+      <p class="terms-body">{{ t('auth.sign-up.terms-body') }}</p>
+      <template #footer>
+        <pv-button :label="t('auth.sign-up.terms-close')" severity="secondary" outlined @click="termsVisible = false" />
+        <pv-button :label="t('auth.sign-up.terms-accept')" icon="pi pi-check" @click="form.acceptedTerms = true; termsVisible = false" />
+      </template>
+    </pv-dialog>
   </auth-layout>
 </template>
 
@@ -151,6 +177,20 @@ async function saveCardAtStripe() {
 .auth-card { width: 100%; max-width: 420px; }
 .auth-title { font-size: 1.4rem; margin: 0; }
 .required-legend { font-size: .8rem; margin-bottom: 1rem; }
+.terms-field { margin-bottom: 1rem; }
+.terms-row { display: flex; align-items: flex-start; gap: .6rem; }
+.terms-label { font-size: .88rem; line-height: 1.4; cursor: pointer; font-weight: 400; margin: 0; }
+.terms-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-accent-strong);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.terms-body { margin: 0; line-height: 1.6; font-size: .92rem; }
 .switch-link { text-align: center; font-size: .9rem; margin: 1rem 0 0; }
 .switch-link a { color: var(--color-accent-strong); font-weight: 700; }
 </style>

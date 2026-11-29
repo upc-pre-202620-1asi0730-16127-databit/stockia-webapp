@@ -58,6 +58,7 @@
   },
   "validation": {
     "required": "Este campo es obligatorio.",
+    "accepted": "Debes aceptar los términos y condiciones.",
     "email": "Ingresa un correo válido (p. ej. nombre{'@'}restaurante.com).",
     "min-length": "Usa al menos {min} caracteres.",
     "min-value": "Ingresa un valor de {min} o más.",
@@ -122,7 +123,15 @@
       "has-account": "¿Ya tienes cuenta?",
       "go-to-sign-in": "Inicia sesión",
       "error": "No se pudo crear la cuenta. Inténtalo de nuevo.",
-      "welcome": "¡Bienvenido a StockIA, {name}!"
+      "welcome": "¡Bienvenido a StockIA, {name}!",
+      "terms-prefix": "Acepto los ",
+      "terms-link": "Términos y Condiciones",
+      "terms-and": " y la ",
+      "privacy-link": "Política de Privacidad",
+      "terms-title": "Términos y Condiciones y Política de Privacidad",
+      "terms-body": "Al crear una cuenta en StockIA, aceptas utilizar la plataforma únicamente para la gestión del inventario, recetas, ventas y predicción de demanda de tu restaurante. Los datos operativos se almacenan de forma segura para generar alertas y recomendaciones, y la validación de tarjetas se procesa directamente a través de Stripe.",
+      "terms-close": "Cerrar",
+      "terms-accept": "Aceptar"
     },
     "errors": {
       "check-fields": "Revisa el formulario",
