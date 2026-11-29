@@ -3,6 +3,26 @@
     "document-title": "StockIA — Inventario para restaurantes",
     "skip-to-content": "Saltar al contenido principal"
   },
+  "terms": {
+    "title": "Términos y Condiciones y Política de Privacidad",
+    "updated": "Última actualización: 2026",
+    "back": "Regresar",
+    "accept": "Aceptar y volver al registro",
+    "sections": {
+      "service": {
+        "title": "1. Uso de la plataforma",
+        "body": "StockIA ofrece herramientas para gestionar el inventario, recetas, historial de ventas, alertas, predicciones de demanda y recomendaciones de tu restaurante. Eres responsable de mantener seguras tus credenciales de acceso y de la veracidad de los datos operativos que registres."
+      },
+      "data": {
+        "title": "2. Privacidad y datos operativos",
+        "body": "La información registrada de tu restaurante (insumos, recetas, ventas y alertas) se utiliza exclusivamente para operar la plataforma, generar predicciones de demanda y enviar notificaciones por los canales configurados."
+      },
+      "billing": {
+        "title": "3. Suscripciones y pagos",
+        "body": "La validación de tarjetas y el cobro de suscripciones se procesan directamente en Stripe mediante su página segura. StockIA nunca almacena el número de tu tarjeta."
+      }
+    }
+  },
   "language": {
     "switcher": "Idioma",
     "en": "Inglés",
@@ -127,11 +147,7 @@
       "terms-prefix": "Acepto los ",
       "terms-link": "Términos y Condiciones",
       "terms-and": " y la ",
-      "privacy-link": "Política de Privacidad",
-      "terms-title": "Términos y Condiciones y Política de Privacidad",
-      "terms-body": "Al crear una cuenta en StockIA, aceptas utilizar la plataforma únicamente para la gestión del inventario, recetas, ventas y predicción de demanda de tu restaurante. Los datos operativos se almacenan de forma segura para generar alertas y recomendaciones, y la validación de tarjetas se procesa directamente a través de Stripe.",
-      "terms-close": "Cerrar",
-      "terms-accept": "Aceptar"
+      "privacy-link": "Política de Privacidad"
     },
     "errors": {
       "check-fields": "Revisa el formulario",

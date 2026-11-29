@@ -42,6 +42,11 @@ const routes = [
     component: () => import('./iam/presentation/views/reset-password.vue'),
   },
   {
+    path: '/terms',
+    name: 'terms',
+    component: () => import('./shared/presentation/views/terms.vue'),
+  },
+  {
     path: '/app',
     component: () => import('./shared/presentation/components/layout.vue'),
     meta: { requiresAuth: true },
