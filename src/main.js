@@ -49,6 +49,11 @@ import { StockiaPreset } from './shared/presentation/theme/stockia-preset.js';
 import pinia from './pinia.js'
 
 createApp(App)
+    .use(PrimeVue, {
+        license: import.meta.env.VITE_PRIME_UI_LICENSE_KEY,
+        ripple: true,
+        theme: { preset: StockiaPreset, options: { darkModeSelector: '.stockia-dark' } }
+    })
     .use(createPinia())
     .use(i18n)
     .use(router)
