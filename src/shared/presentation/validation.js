@@ -21,6 +21,16 @@ export function required(value) {
   return value === null || value === undefined || String(value).trim() === '' ? { code: 'validation.required' } : null;
 }
 
+/**
+ * Requires a boolean checkbox to be checked (`true`).
+ *
+ * @param {string} [code] i18n key of the message
+ * @returns {ValidationRule}
+ */
+export function accepted(code = 'validation.accepted') {
+  return (value) => (value === true ? null : { code });
+}
+
 /** @type {ValidationRule} */
 export function email(value) {
   return required(value) ?? (EMAIL_PATTERN.test(String(value).trim()) ? null : { code: 'validation.email' });

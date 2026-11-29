@@ -58,6 +58,7 @@
   },
   "validation": {
     "required": "This field is required.",
+    "accepted": "You must accept the terms and conditions.",
     "email": "Enter a valid email address (e.g. name{'@'}restaurant.com).",
     "min-length": "Use at least {min} characters.",
     "min-value": "Enter a value of {min} or more.",
@@ -122,7 +123,15 @@
       "has-account": "Already have an account?",
       "go-to-sign-in": "Sign in",
       "error": "The account could not be created. Try again.",
-      "welcome": "Welcome to StockIA, {name}!"
+      "welcome": "Welcome to StockIA, {name}!",
+      "terms-prefix": "I accept the ",
+      "terms-link": "Terms and Conditions",
+      "terms-and": " and the ",
+      "privacy-link": "Privacy Policy",
+      "terms-title": "Terms and Conditions & Privacy Policy",
+      "terms-body": "By creating an account on StockIA, you agree to use the platform solely for managing your restaurant's inventory, recipes, sales, and demand forecasts. Operational data is stored securely to provide alerts and recommendations, and payment card validation is handled directly by Stripe.",
+      "terms-close": "Close",
+      "terms-accept": "Accept"
     },
     "errors": {
       "check-fields": "Check the form",
