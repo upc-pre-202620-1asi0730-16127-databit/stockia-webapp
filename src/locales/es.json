@@ -98,7 +98,7 @@
       "alerts": "Alertas de stock bajo y vencimiento por WhatsApp y correo",
       "admin-role": "Rol Administrador con acceso completo",
       "invite-team": "Invita luego a tu equipo como Empleados",
-      "free-plan": "Sin tarjeta de crédito para el plan Esencial"
+      "free-plan": "El plan Esencial nunca se cobra: Stripe solo valida tu tarjeta"
     },
     "sign-in": {
       "headline": "Inventario inteligente para tu restaurante",
@@ -176,6 +176,7 @@
       "wrong-current-password": "La contraseña actual no es correcta.",
       "same-password": "La nueva contraseña debe ser distinta de la actual.",
       "admin-only": "Solo un Administrador puede hacer esto.",
+      "account-suspended": "Tu cuenta está suspendida porque el plan de tu restaurante permite menos usuarios. Pide al Administrador que mejore el plan.",
       "account-locked": "Tu cuenta está bloqueada {minutes} minuto(s) más por 5 contraseñas incorrectas. Inténtalo más tarde o recupera tu contraseña.",
       "invalid-credentials-attempts": "Correo o contraseña incorrectos. Intentos restantes antes de bloquear la cuenta: {count}.",
       "invalid-reset-code": "El enlace de recuperación no es válido o ya venció. Solicita uno nuevo."
@@ -473,17 +474,87 @@
   },
   "plans": {
     "title": "Mejorar plan",
-    "description": "Compara los planes y paga o renueva tu suscripción con Stripe o PayPal.",
+    "description": "Compara los planes y paga o renueva tu suscripción con Stripe. Los planes de pago los cobra Stripe; el plan Essential solo pide una tarjeta.",
     "catalog": "Planes disponibles",
     "active": "Plan activo: {plan}",
     "current": "Tu plan actual",
     "renews-on": "Tu suscripción se renueva el {date}.",
     "most-popular": "Más popular",
     "per-month": "/mes",
-    "pay-with": "Pagar con {provider}",
-    "pay-plan-with": "Pagar el plan {plan} con {provider}",
+    "per-year": "/año",
+    "interval": {
+      "label": "Periodo de cobro",
+      "monthly": "Mensual",
+      "annual": "Anual"
+    },
+    "annual-saving": "Ahorras {percent}% frente a pagar 12 meses.",
+    "pay-with-stripe": "Pagar con Stripe",
+    "save-card": "Guardar mi tarjeta",
+    "switch-to-free": "Cambiar a este plan",
+    "choose-plan": "Elegir el plan {plan}",
+    "free-card-note": "Sin cobro: Stripe solo valida tu tarjeta (S/ 0.00).",
     "activated": "El plan {plan} está activo.",
-    "simulated-note": "Pago simulado: no se procesan cobros reales."
+    "stripe-note": "Los pagos los procesa Stripe en su propia página segura. StockIA nunca ve el número de tu tarjeta.",
+    "return": {
+      "confirming": "Confirmando con Stripe… puede tardar unos segundos.",
+      "confirmed": "Stripe lo confirmó. Tu plan está al día.",
+      "pending": "Stripe aún no lo confirma.",
+      "pending-detail": "Tu plan se actualizará en cuanto Stripe nos avise. Actualiza en un momento.",
+      "cancelled": "Saliste de Stripe sin terminar. No se cobró nada."
+    },
+    "usage": {
+      "title": "Lo que usas de tu plan",
+      "users": "Usuarios",
+      "inventoryItems": "Insumos",
+      "recipes": "Platos",
+      "salesThisMonth": "Ventas del mes",
+      "forecastsThisMonth": "Pronósticos del mes",
+      "of": "{used} de {limit}",
+      "unlimited": "{used} · sin límite",
+      "full": "Llegaste al límite. Mejora tu plan para agregar más."
+    },
+    "upgrade": {
+      "title-limit": "Llegaste al límite de tu plan",
+      "title-feature": "Esto no está incluido en tu plan",
+      "limit-detail": "Tu plan permite hasta {limit} {resource} y ya usas {current}.",
+      "feature-detail": "Tu plan actual no incluye esta función: {feature}.",
+      "upgrade-to": "Mejora a {plan} para continuar.",
+      "upgrade-generic": "Mejora tu plan para continuar.",
+      "ask-admin": "Pide al Administrador que mejore el plan.",
+      "see-plans": "Ver planes",
+      "dismiss": "Ahora no",
+      "limits": {
+        "Users": "usuarios",
+        "InventoryItems": "insumos",
+        "Recipes": "platos",
+        "SalesPerMonth": "ventas al mes",
+        "ForecastsPerMonth": "pronósticos al mes"
+      },
+      "features": {
+        "PurchaseRecommendations": "Recomendaciones de compra",
+        "MenuRecommendations": "Recomendaciones de menú",
+        "SustainabilityReports": "Reportes de sostenibilidad",
+        "RealtimeCriticalAlerts": "Alertas críticas en tiempo real",
+        "Automation": "Automatización",
+        "ExternalIntegrations": "Integraciones externas",
+        "PrioritySupport": "Soporte prioritario"
+      }
+    },
+    "required": {
+      "title": "Guarda tu tarjeta para empezar",
+      "detail": "Te llevamos a Stripe. El plan Essential no se cobra: solo se valida tu tarjeta.",
+      "failed": "No pudimos abrir Stripe. Inténtalo de nuevo desde Mejorar plan.",
+      "employee": "Tu restaurante aún no confirmó su tarjeta",
+      "employee-detail": "Pide al Administrador que guarde la tarjeta en Mejorar plan."
+    },
+    "errors": {
+      "plan-not-found": "Ese plan no existe.",
+      "subscription-not-found": "Tu restaurante aún no tiene una suscripción.",
+      "already-on-plan": "Ya estás en ese plan.",
+      "card-not-linked": "Guarda primero una tarjeta para cambiar de plan.",
+      "gateway-unavailable": "Los pagos no están disponibles ahora. Inténtalo más tarde.",
+      "gateway-error": "Stripe no pudo procesar la solicitud. Inténtalo de nuevo en un momento."
+    }
   },
   "dashboard": {
     "greeting": "Hola, {name}",
@@ -551,10 +622,15 @@
       "renewal": "Se renueva el",
       "payment": "Método de pago",
       "none": "Aún sin plan",
+      "ends": "Termina el",
+      "card-saved": "Tarjeta guardada en Stripe",
+      "card-missing": "Aún sin tarjeta guardada",
+      "manage-billing": "Gestionar facturación en Stripe",
       "statuses": {
         "ACTIVE": "Activa",
         "PAST_DUE": "Pago pendiente",
-        "CANCELED": "Cancelada"
+        "CANCELED": "Cancelada",
+        "INCOMPLETE": "Tarjeta pendiente"
       }
     }
   },
@@ -668,6 +744,8 @@
     }
   },
   "savings": {
+    "locked": "El ahorro semanal es parte de los planes Starter y Professional. Mejora tu plan para ver cuánto ahorras cada semana.",
+    "locked-action": "Ver planes",
     "title": "Ahorro semanal",
     "period": "Del {from} al {to}",
     "estimated": "Ahorro estimado",

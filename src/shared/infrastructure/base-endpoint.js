@@ -57,10 +57,11 @@ export class BaseEndpoint {
    * GET on a sub-path, e.g. `getPath('latest')` → GET /demand-forecasts/latest.
    *
    * @param {string} subPath
+   * @param {import('axios').AxiosRequestConfig & {silentPlanErrors?: boolean}} [config] extra request options
    * @returns {Promise<import('axios').AxiosResponse<any>>}
    */
-  getPath(subPath) {
-    return this.http.get(`${this.endpointPath}/${subPath}`);
+  getPath(subPath, config = {}) {
+    return this.http.get(`${this.endpointPath}/${subPath}`, config);
   }
 
   /**

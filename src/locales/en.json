@@ -98,7 +98,7 @@
       "alerts": "Low-stock and expiration alerts by WhatsApp and email",
       "admin-role": "Administrator role with full access",
       "invite-team": "Invite your team later as Employees",
-      "free-plan": "No credit card needed for the Essential plan"
+      "free-plan": "The Essential plan is never charged: Stripe only validates your card"
     },
     "sign-in": {
       "headline": "Smart inventory for your restaurant",
@@ -176,6 +176,7 @@
       "wrong-current-password": "The current password is not correct.",
       "same-password": "The new password must be different from the current one.",
       "admin-only": "Only an Administrator can do this.",
+      "account-suspended": "Your account is suspended because the plan of your restaurant allows fewer users. Ask the Administrator to upgrade the plan.",
       "account-locked": "Your account is locked for {minutes} more minute(s) after 5 wrong passwords. Try again later or reset your password.",
       "invalid-credentials-attempts": "Incorrect email or password. Attempts left before the account is locked: {count}.",
       "invalid-reset-code": "The recovery link is not valid or has expired. Request a new one."
@@ -473,17 +474,87 @@
   },
   "plans": {
     "title": "Upgrade plan",
-    "description": "Compare the plans and pay or renew your subscription with Stripe or PayPal.",
+    "description": "Compare the plans and pay or renew your subscription with Stripe. Paid plans are charged by Stripe; the Essential plan only asks for a card.",
     "catalog": "Available plans",
     "active": "Active plan: {plan}",
     "current": "Your current plan",
     "renews-on": "Your subscription renews on {date}.",
     "most-popular": "Most popular",
     "per-month": "/month",
-    "pay-with": "Pay with {provider}",
-    "pay-plan-with": "Pay the {plan} plan with {provider}",
+    "per-year": "/year",
+    "interval": {
+      "label": "Billing period",
+      "monthly": "Monthly",
+      "annual": "Annual"
+    },
+    "annual-saving": "You save {percent}% compared with paying 12 months.",
+    "pay-with-stripe": "Pay with Stripe",
+    "save-card": "Save my card",
+    "switch-to-free": "Switch to this plan",
+    "choose-plan": "Choose the {plan} plan",
+    "free-card-note": "No charge: Stripe only validates your card (S/ 0.00).",
     "activated": "The {plan} plan is active.",
-    "simulated-note": "Simulated payment: no real charges are processed."
+    "stripe-note": "Payments are processed by Stripe on its own secure page. StockIA never sees your card number.",
+    "return": {
+      "confirming": "Confirming with Stripe… this can take a few seconds.",
+      "confirmed": "Stripe confirmed it. Your plan is up to date.",
+      "pending": "Stripe has not confirmed yet.",
+      "pending-detail": "Your plan updates as soon as Stripe notifies us. Refresh in a moment.",
+      "cancelled": "You left Stripe without finishing. Nothing was charged."
+    },
+    "usage": {
+      "title": "What you use of your plan",
+      "users": "Users",
+      "inventoryItems": "Supplies",
+      "recipes": "Dishes",
+      "salesThisMonth": "Sales this month",
+      "forecastsThisMonth": "Forecasts this month",
+      "of": "{used} of {limit}",
+      "unlimited": "{used} · no limit",
+      "full": "Limit reached. Upgrade your plan to add more."
+    },
+    "upgrade": {
+      "title-limit": "You reached the limit of your plan",
+      "title-feature": "This is not included in your plan",
+      "limit-detail": "Your plan allows up to {limit} {resource}, and you already use {current}.",
+      "feature-detail": "Your current plan does not include this feature: {feature}.",
+      "upgrade-to": "Upgrade to {plan} to continue.",
+      "upgrade-generic": "Upgrade your plan to continue.",
+      "ask-admin": "Ask the Administrator to upgrade the plan.",
+      "see-plans": "See plans",
+      "dismiss": "Not now",
+      "limits": {
+        "Users": "users",
+        "InventoryItems": "supplies",
+        "Recipes": "dishes",
+        "SalesPerMonth": "sales per month",
+        "ForecastsPerMonth": "forecasts per month"
+      },
+      "features": {
+        "PurchaseRecommendations": "Purchase recommendations",
+        "MenuRecommendations": "Menu recommendations",
+        "SustainabilityReports": "Sustainability reports",
+        "RealtimeCriticalAlerts": "Real-time critical alerts",
+        "Automation": "Automation",
+        "ExternalIntegrations": "External integrations",
+        "PrioritySupport": "Priority support"
+      }
+    },
+    "required": {
+      "title": "Save your card to start",
+      "detail": "We are taking you to Stripe. The Essential plan is not charged: your card is only validated.",
+      "failed": "We could not open Stripe. Try again from Upgrade plan.",
+      "employee": "Your restaurant has not confirmed its card yet",
+      "employee-detail": "Ask the Administrator to save the card in Upgrade plan."
+    },
+    "errors": {
+      "plan-not-found": "That plan does not exist.",
+      "subscription-not-found": "Your restaurant has no subscription yet.",
+      "already-on-plan": "You are already on that plan.",
+      "card-not-linked": "Save a card first to change your plan.",
+      "gateway-unavailable": "Payments are not available right now. Try again later.",
+      "gateway-error": "Stripe could not process the request. Try again in a moment."
+    }
   },
   "dashboard": {
     "greeting": "Hello, {name}",
@@ -551,10 +622,15 @@
       "renewal": "Renews on",
       "payment": "Payment method",
       "none": "No plan yet",
+      "ends": "Ends on",
+      "card-saved": "Card saved at Stripe",
+      "card-missing": "No card saved yet",
+      "manage-billing": "Manage billing at Stripe",
       "statuses": {
         "ACTIVE": "Active",
         "PAST_DUE": "Payment pending",
-        "CANCELED": "Canceled"
+        "CANCELED": "Canceled",
+        "INCOMPLETE": "Card pending"
       }
     }
   },
@@ -668,6 +744,8 @@
     }
   },
   "savings": {
+    "locked": "Weekly savings are part of the Starter and Professional plans. Upgrade to see how much you save each week.",
+    "locked-action": "See plans",
     "title": "Weekly savings",
     "period": "{from} to {to}",
     "estimated": "Estimated savings",

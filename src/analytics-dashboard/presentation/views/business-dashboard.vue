@@ -14,6 +14,7 @@ import StockStatusTag from '../../../stock-management/presentation/components/st
 import AlertSeverityTag from '../../../notifications-messaging/presentation/components/alert-severity-tag.vue';
 import ForecastChart from '../../../ml-recommendations/presentation/components/forecast-chart.vue';
 import WeeklySavingsCard from '../components/weekly-savings-card.vue';
+import WeeklySavingsLocked from '../components/weekly-savings-locked.vue';
 
 /**
  * Analytics & Dashboard view: operational summary that composes the
@@ -71,6 +72,7 @@ onMounted(async () => {
   </div>
 
   <weekly-savings-card v-if="iamStore.isAdmin && analyticsStore.weeklySavings" :savings="analyticsStore.weeklySavings" class="mb-4" />
+  <weekly-savings-locked v-else-if="iamStore.isAdmin && analyticsStore.weeklySavingsLocked" class="mb-4" />
 
   <div class="dashboard-grid">
     <section class="surface-card" aria-labelledby="critical-items-title">
