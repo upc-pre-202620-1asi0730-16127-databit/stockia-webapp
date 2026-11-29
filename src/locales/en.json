@@ -3,6 +3,26 @@
     "document-title": "StockIA — Restaurant Inventory",
     "skip-to-content": "Skip to main content"
   },
+  "terms": {
+    "title": "Terms and Conditions & Privacy Policy",
+    "updated": "Last updated: 2026",
+    "back": "Back",
+    "accept": "Accept and return to sign up",
+    "sections": {
+      "service": {
+        "title": "1. Use of the platform",
+        "body": "StockIA provides tools to manage your restaurant's inventory, recipes, sales history, alerts, demand forecasts, and recommendations. You are responsible for keeping your account credentials secure and for the accuracy of the operational data you register."
+      },
+      "data": {
+        "title": "2. Privacy and operational data",
+        "body": "The information registered for your restaurant (supplies, recipes, sales, and alerts) is used exclusively to operate the platform, generate demand forecasts, and deliver notifications through the configured channels."
+      },
+      "billing": {
+        "title": "3. Subscriptions and payments",
+        "body": "Card validation and subscription billing are processed directly by Stripe on its secure checkout page. StockIA never stores your payment card number."
+      }
+    }
+  },
   "language": {
     "switcher": "Language",
     "en": "English",
@@ -127,11 +147,7 @@
       "terms-prefix": "I accept the ",
       "terms-link": "Terms and Conditions",
       "terms-and": " and the ",
-      "privacy-link": "Privacy Policy",
-      "terms-title": "Terms and Conditions & Privacy Policy",
-      "terms-body": "By creating an account on StockIA, you agree to use the platform solely for managing your restaurant's inventory, recipes, sales, and demand forecasts. Operational data is stored securely to provide alerts and recommendations, and payment card validation is handled directly by Stripe.",
-      "terms-close": "Close",
-      "terms-accept": "Accept"
+      "privacy-link": "Privacy Policy"
     },
     "errors": {
       "check-fields": "Check the form",

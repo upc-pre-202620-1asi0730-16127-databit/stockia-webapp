@@ -1,6 +1,6 @@
 <script setup>
-import { computed, nextTick, reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, nextTick, onMounted, reactive, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useToast } from 'primevue/usetoast';
 import { useRestaurantRegistrationStore } from '../../application/restaurant-registration.store.js';
@@ -22,6 +22,7 @@ import PasswordInput from '../../../shared/presentation/components/password-inpu
  * the focus moves to the first one.
  */
 const { t } = useI18n();
+const route = useRoute();
 const router = useRouter();
 const toast = useToast();
 const restaurantRegistrationStore = useRestaurantRegistrationStore();
@@ -40,7 +41,10 @@ const form = reactive({ fullName: '', restaurantName: '', email: '', password: '
 const submitted = ref(false);
 const loading = ref(false);
 const errorMessage = ref(null);
-const termsVisible = ref(false);
+
+onMounted(() => {
+  if (route.query.acceptedTerms === '1') form.acceptedTerms = true;
+});
 
 const errors = computed(() => (submitted.value
   ? validate(form, {
@@ -146,7 +150,7 @@ async function saveCardAtStripe() {
                 :invalid="Boolean(errors.acceptedTerms)" :aria-invalid="Boolean(errors.acceptedTerms)"
                 :aria-describedby="errors.acceptedTerms ? `${FIELD_IDS.acceptedTerms}-error` : undefined" aria-required="true" />
               <label :for="FIELD_IDS.acceptedTerms" class="terms-label">
-                {{ t('auth.sign-up.terms-prefix') }}<button type="button" class="terms-link" @click="termsVisible = true">{{ t('auth.sign-up.terms-link') }}</button>{{ t('auth.sign-up.terms-and') }}<button type="button" class="terms-link" @click="termsVisible = true">{{ t('auth.sign-up.privacy-link') }}</button><span class="required-mark" aria-hidden="true"> *</span>
+                {{ t('auth.sign-up.terms-prefix') }}<router-link :to="{ name: 'terms' }" class="terms-link">{{ t('auth.sign-up.terms-link') }}</router-link>{{ t('auth.sign-up.terms-and') }}<router-link :to="{ name: 'terms' }" class="terms-link">{{ t('auth.sign-up.privacy-link') }}</router-link><span class="required-mark" aria-hidden="true"> *</span>
               </label>
             </div>
             <p v-if="errors.acceptedTerms" :id="`${FIELD_IDS.acceptedTerms}-error`" class="form-error">
@@ -162,14 +166,6 @@ async function saveCardAtStripe() {
         </form>
       </template>
     </pv-card>
-
-    <pv-dialog v-model:visible="termsVisible" modal :header="t('auth.sign-up.terms-title')" :style="{ width: '32rem' }" :breakpoints="{ '600px': '94vw' }">
-      <p class="terms-body">{{ t('auth.sign-up.terms-body') }}</p>
-      <template #footer>
-        <pv-button :label="t('auth.sign-up.terms-close')" severity="secondary" outlined @click="termsVisible = false" />
-        <pv-button :label="t('auth.sign-up.terms-accept')" icon="pi pi-check" @click="form.acceptedTerms = true; termsVisible = false" />
-      </template>
-    </pv-dialog>
   </auth-layout>
 </template>
 
@@ -181,16 +177,10 @@ async function saveCardAtStripe() {
 .terms-row { display: flex; align-items: flex-start; gap: .6rem; }
 .terms-label { font-size: .88rem; line-height: 1.4; cursor: pointer; font-weight: 400; margin: 0; }
 .terms-link {
-  background: none;
-  border: 0;
-  padding: 0;
   color: var(--color-accent-strong);
-  font: inherit;
   font-weight: 700;
   text-decoration: underline;
-  cursor: pointer;
 }
-.terms-body { margin: 0; line-height: 1.6; font-size: .92rem; }
 .switch-link { text-align: center; font-size: .9rem; margin: 1rem 0 0; }
 .switch-link a { color: var(--color-accent-strong); font-weight: 700; }
 </style>
